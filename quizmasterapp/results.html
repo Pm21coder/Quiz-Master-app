@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results - QuizMaster</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/quiz.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="results-container">
+        <div class="results-card">
+            <div class="results-header">
+                <i class="fas fa-chart-simple"></i>
+                <h1>Quiz Results</h1>
+            </div>
+            
+            <div class="score-circle" id="scoreCircle">
+                <div class="score-percentage" id="scorePercentage">0%</div>
+                <div class="score-text">Score</div>
+            </div>
+            
+            <div class="results-details">
+                <div class="detail-item">
+                    <span>Quiz Title:</span>
+                    <strong id="quizTitle"></strong>
+                </div>
+                <div class="detail-item">
+                    <span>Correct Answers:</span>
+                    <strong id="correctAnswers"></strong>
+                </div>
+                <div class="detail-item">
+                    <span>Total Questions:</span>
+                    <strong id="totalQuestions"></strong>
+                </div>
+                <div class="detail-item">
+                    <span>Percentage:</span>
+                    <strong id="percentage"></strong>
+                </div>
+            </div>
+            
+            <div class="results-actions">
+                <button onclick="window.location.href='dashboard.html'" class="action-btn">
+                    <i class="fas fa-home"></i> Back to Dashboard
+                </button>
+                <button onclick="location.reload()" class="action-btn secondary">
+                    <i class="fas fa-redo"></i> Try Again
+                </button>
+            </div>
+        </div>
+        
+        <div class="answers-review" id="answersReview">
+            <!-- Detailed answers will be shown here -->
+        </div>
+    </div>
+    
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const results = JSON.parse(localStorage.getItem('quiz_results'));
+            
+            if (!results) {
+                window.location.href = 'dashboard.html';
+                return;
+            }
+            
+            // Display results
+            const percentage = Math.round(results.percentage);
+            document.getElementById('scorePercentage').innerText = `${percentage}%`;
+            document.getElementById('percentage').innerHTML = `${percentage}%`;
+            document.getElementById('quizTitle').innerText = results.quizTitle;
+            document.getElementById('correctAnswers').innerText = `${results.score}/${results.totalQuestions}`;
+            document.getElementById('totalQuestions').innerText = results.totalQuestions;
+            
+            // Style score circle based on percentage
+            const scoreCircle = document.getElementById('scoreCircle');
+            if (percentage >= 70) {
+                scoreCircle.style.borderColor = '#4ade80';
+                scoreCircle.style.boxShadow = '0 0 30px rgba(74,222,128,0.3)';
+            } else if (percentage >= 50) {
+                scoreCircle.style.borderColor = '#fbbf24';
+            } else {
+                scoreCircle.style.borderColor = '#ef4444';
+            }
+            
+            // Display answer review
+            const reviewContainer = document.getElementById('answersReview');
+            reviewContainer.innerHTML = '<h2>Answer Review</h2>' + 
+                results.questions.map((q, idx) => `
+                    <div class="review-item ${results.answers[idx] === q.correctAnswer ? 'correct' : 'incorrect'}">
+                        <div class="review-question">
+                            <strong>Question ${idx + 1}:</strong> ${q.text}
+                        </div>
+                        <div class="review-answer">
+                            <div>Your answer: ${results.answers[idx] !== null ? q.options[results.answers[idx]] : 'Not answered'}</div>
+                            <div>Correct answer: ${q.options[q.correctAnswer]}</div>
+                            ${q.explanation ? `<div class="explanation"><i class="fas fa-info-circle"></i> ${q.explanation}</div>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+        });
+        
+        function logout() {
+            AuthManager.logout();
+        }
+    </script>
+</body>
+</html>

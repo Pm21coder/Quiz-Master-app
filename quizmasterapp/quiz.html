@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Quiz - QuizMaster</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/quiz.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <div class="quiz-info">
+                <h2 id="quizTitle">Loading...</h2>
+            </div>
+            <div class="quiz-progress">
+                Question <span id="currentQuestion">1</span> / <span id="totalQuestions">0</span>
+            </div>
+            <div class="quiz-timer">
+                <i class="fas fa-hourglass-half"></i>
+                <span id="timer">00:00</span>
+            </div>
+        </div>
+
+        <div class="quiz-content">
+            <h3 id="questionText">Loading...</h3>
+            <div class="options-grid" id="optionsContainer">
+                <!-- Options will be loaded here -->
+            </div>
+        </div>
+
+        <div class="quiz-footer">
+            <button onclick="QuizEngine.previousQuestion()" id="prevBtn" class="nav-btn" disabled>
+                <i class="fas fa-chevron-left"></i> Previous
+            </button>
+            <button onclick="QuizEngine.nextQuestion()" id="nextBtn" class="nav-btn">
+                Next <i class="fas fa-chevron-right"></i>
+            </button>
+            <button onclick="QuizEngine.submitQuiz()" id="submitBtn" class="submit-btn" style="display: none;">
+                Submit Quiz <i class="fas fa-check"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/quiz-api.js"></script>
+    <script src="js/quiz-engine.js"></script>
+</body>
+</html>
